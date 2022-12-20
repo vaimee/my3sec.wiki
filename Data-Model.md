@@ -54,3 +54,5 @@ classDiagram
     }
 
 ```
+
+TODO: Where data will be stored? By describing and investigating further the use case requirements the answer will be answered.
