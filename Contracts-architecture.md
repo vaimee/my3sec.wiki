@@ -1,5 +1,22 @@
 ```mermaid
 classDiagram
+    ERC20Votes <|-- My3SecToken
+
+    class ERC20Votes {
+    
+    }
+    class ERC20 {
+    
+    }
+
+    class ERC721 {
+    
+    }
+    
+    class Governor {
+
+    }
+     
     class My3SecToken {
         
     }
