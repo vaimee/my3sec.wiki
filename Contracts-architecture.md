@@ -1,20 +1,42 @@
 ```mermaid
 classDiagram
-    ERC20Votes <|-- My3SecToken
+    My3SecToken --|> ERC20Votes
+    My3SecToken --|> ERC20
+    My3SecToken --> My3SecGovernance : uses
+    
+    RewardsManager --> My3SecToken: uses
+    RewardsManager --> CertificateNFT: uses
+
+    My3SecGovernance --|> Governor
+    My3SecGovernance --> EnergyToken: uses
+    My3SecGovernance --> CertificateFactory: uses
+    My3SecGovernance --> RewardsManager: uses
+
+    My3SecGovernance --|> ERC20
+    
+    CertificateFactory --> CertificateNFT: creates
+    
+    Organization --> CertificateFactory: uses
+    Organization --> My3SecHub: registers
+
+    OrganizationFactory --> Organization: creates
+   
+    CertificateNFT --|> ERC721
+    CertificateNFT --> My3SecHub: creates
 
     class ERC20Votes {
-    
+      <<abstract>> 
     }
     class ERC20 {
-    
+      <<abstract>>  
     }
 
     class ERC721 {
-    
+       <<abstract>> 
     }
     
     class Governor {
-
+       <<abstract>>
     }
      
     class My3SecToken {
@@ -52,6 +74,11 @@ classDiagram
     class EnergyStaking {
 
     }
+    
+    class Project {
+
+    }
+
 
 
 ```
