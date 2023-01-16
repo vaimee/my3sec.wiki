@@ -4,6 +4,7 @@ classDiagram
     My3SecToken --|> ERC20
     My3SecToken --> My3SecGovernance : uses
     
+    RewardsManager --|> RewardsManagerInterface
     RewardsManager --> My3SecToken: uses
     RewardsManager --> CertificateNFT: uses
 
@@ -11,11 +12,13 @@ classDiagram
     My3SecGovernance --> EnergyToken: uses
     My3SecGovernance --> CertificateFactory: uses
     My3SecGovernance --> RewardsManager: uses
+    My3SecGovernance --> Skill: creates
 
     My3SecGovernance --|> ERC20
     
     CertificateFactory --> CertificateNFT: creates
     
+    Organization --|> AccessControl
     Organization --> CertificateFactory: uses
     Organization --> My3SecHub: registers
 
@@ -27,6 +30,7 @@ classDiagram
     class ERC20Votes {
       <<abstract>> 
     }
+
     class ERC20 {
       <<abstract>>  
     }
@@ -37,6 +41,14 @@ classDiagram
     
     class Governor {
        <<abstract>>
+    }
+
+    class AccessControl {
+      <<interface>>
+    }
+
+    class RewardsManagerInterface {
+      <<interface>>
     }
      
     class My3SecToken {
@@ -79,6 +91,13 @@ classDiagram
 
     }
 
+    class Skill {
+    
+    }
+    
+    class IdentityResolver {
+    
+    }
 
 
 ```
